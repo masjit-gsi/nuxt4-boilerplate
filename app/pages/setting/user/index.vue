@@ -125,6 +125,7 @@ useHead({
   title: computed(() => t(pageTitle)),
 });
 
+const { checkPermission, hasPermission } = usePermission();
 const formRef = ref<{ validate: () => Promise<boolean>; reset: () => void; resetValidation: () => void } | null>(null);
 const swal = useSwal();
 const route = useRoute();
@@ -187,7 +188,7 @@ const filterSchema = computed(() => [
 ]);
 
 const actions = computed(() => [
-  { key: 'edit', icon: 'mdi-pencil', color: '#f59e0b', tooltip: t('Ubah'), emit: 'editItem' },
+  { key: 'edit', icon: 'mdi-pencil', color: '#f59e0b', tooltip: t('Ubah'), emit: 'editItem',  show: () => hasPermission("USER.UPDATE") },
   { 
     key: 'deactivate', 
     icon: 'mdi-account-off', 
@@ -204,7 +205,9 @@ const actions = computed(() => [
     emit: 'activateUser',
     show: (item: any) => item.active === false
   },
-  { key: 'delete', icon: 'mdi-delete', color: '#ef4444', tooltip: t('Hapus'), emit: 'deleteItem' },
+  { key: 'delete', icon: 'mdi-delete', color: '#ef4444', tooltip: t('Hapus'), emit: 'deleteItem',
+    show: () => hasPermission("USER.DELETE")
+   },
 ]);
 
 const actionToolbars = computed(() => [
@@ -215,6 +218,7 @@ const actionToolbars = computed(() => [
     tooltip: t('Tambah'),
     emit: "addItem",
     type: "default" as const,
+    show: () => hasPermission("USER.CREATE")
   },
 ]);
 
